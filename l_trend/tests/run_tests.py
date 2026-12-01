@@ -89,7 +89,7 @@ def test_shipped_onnx_matches_labels():
 
 def test_every_label_has_an_effect():
     labels = json.load(open(os.path.join(ROOT, "models", "cnn2d_labels.json")))
-    moves = json.load(open(os.path.join(ROOT, "presets", "effects.json")))["moves"]
+    moves = json.load(open(os.path.join(ROOT, "presets", "trend_effects.json")))["moves"]
     missing = [l for l in labels if l != "idle" and l not in moves]
     assert not missing, missing
 
@@ -97,7 +97,7 @@ def test_every_label_has_an_effect():
 def test_virtual_camera_keeps_frame_size():
     from dancecam.effects import VirtualCamera
     W, H = 360, 640
-    cam = VirtualCamera(W, H, os.path.join(ROOT, "presets", "effects.json"))
+    cam = VirtualCamera(W, H, os.path.join(ROOT, "presets", "trend_effects.json"))
     frame = np.zeros((H, W, 3), np.uint8)
     k = _skeleton() * 1.5 + 100
     for i in range(30):

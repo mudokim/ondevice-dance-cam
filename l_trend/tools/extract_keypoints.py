@@ -34,12 +34,13 @@ def extract(pose, path):
                 t=np.array(ts, np.float32), fps=fps, width=w, height=h, n_frames=i)
 
 
-def main(src, dst):
+def main(src, dst, track=False):
     os.makedirs(dst, exist_ok=True)
     pose = UltralyticsPose()
     files = [os.path.join(src, f) for f in sorted(os.listdir(src)) if f.lower().endswith(EXTS)] \
         if os.path.isdir(src) else [src]
     for p in files:
+        pose.picker.last, pose.picker.track = None, track
         d = extract(pose, p)
         out = os.path.join(dst, os.path.splitext(os.path.basename(p))[0] + ".npz")
         np.savez_compressed(out, **d)
@@ -47,4 +48,4 @@ def main(src, dst):
 
 
 if __name__ == "__main__":
-    main(sys.argv[1], sys.argv[2])
+    main(sys.argv[1], sys.argv[2], track="--track" in sys.argv[3:])

@@ -1,6 +1,7 @@
 {
   "label_hold_s": 0.1,
   "label_min_prob": 0.5,
+  "arms_down_idle": 0.45,
   "default": {"effect": "none", "tau": 0.25},
   "moves": {
     "L_gajyeoga":         {"effect": "roll", "max_deg": 15, "ext_full": 0.8, "sign": 1, "hold_zoom": true, "tau": 0.15, "tau_roll": 0.08},

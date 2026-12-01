@@ -1,0 +1,10 @@
+{
+  "_comment": "vector strength 'max': only the values that differ from the default",
+  "vec_zoom": 1.45,
+  "vec_open_zoom": 1.65,
+  "vec_tilt_deg": 16.0,
+  "vec_full": 0.35,
+  "vec_tilt_full": 0.6,
+  "vec_sit_full": 0.28,
+  "vec_tau": 0.18
+}

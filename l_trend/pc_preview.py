@@ -49,7 +49,7 @@ def main():
     ap.add_argument("--video", required=True)
     ap.add_argument("--classifier", required=True)
     ap.add_argument("--labels", required=True)
-    ap.add_argument("--effects", default="presets/effects.json")
+    ap.add_argument("--effects", default="presets/trend_effects.json")
     ap.add_argument("--gt-segments", default=None, help="use true segment labels instead of the classifier")
     ap.add_argument("--window", type=float, default=0.33, help="classifier window (must match training)")
     ap.add_argument("--out", default="runs_fx/out.mp4")

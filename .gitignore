@@ -1,12 +1,18 @@
 __pycache__/
 *.pyc
-# videos and generated data
+# videos, sound and generated data
 *.mp4
 *.mov
-data/kpts/
+*.MOV
+*.wav
+*.npz
+*_before_*
 runs/
 runs_pi/
-build/
+recordings/
 weights/
-*.npz
-!models/*
+l_trend/build/
+l_trend/data/kpts*/
+xswitch/data/
+# pose models are provided by DEEPX and copied on the board
+*[Pp]ose*.dxnn

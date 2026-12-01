@@ -1,0 +1,5 @@
+# Use the existing DEEPX runtime environment, including dx_engine and dx_app.
+# These Python packages must be present there; no Ultralytics/PyTorch is needed
+# when gesture_cam.py is launched with --dxnn.
+numpy
+opencv-python

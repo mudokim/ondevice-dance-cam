@@ -24,7 +24,7 @@ def main():
     ap.add_argument("--frames", required=True)
     ap.add_argument("--out", required=True)
     ap.add_argument("--scale", type=float, default=0.75)
-    ap.add_argument("--effects", default=os.path.join(os.path.dirname(__file__), "..", "presets", "effects.json"))
+    ap.add_argument("--effects", default=os.path.join(os.path.dirname(__file__), "..", "presets", "trend_effects.json"))
     ap.add_argument("--title", default="INPUT + YOLOv8n-Pose (M1 NPU)")
     a = ap.parse_args()
     r = np.load(a.frames, allow_pickle=False)

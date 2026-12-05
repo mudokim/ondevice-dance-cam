@@ -1,12 +1,10 @@
 #!/usr/bin/env python3
-"""USB/file -> pose -> temporal gestures -> full-frame virtual camera.
+"""Camera -> pose (DEEPX NPU) -> vector / action controller -> virtual camera -> display and recording.
 
-Examples:
+Normally started through run_2cam.sh. Examples:
   python gesture_cam.py --list-cameras
-  python gesture_cam.py --src 0 --show --out recordings/camera.mp4
-  python gesture_cam.py --src img_1085.mp4 --out recordings/1085.mp4
-  python gesture_cam.py --src img_1086.mp4 --out recordings/1086.mp4
-  python gesture_cam.py --src 0 --dxnn models/yolov8-n-pose_640x640.dxnn --show
+  python gesture_cam.py --src 0 --src2 2 --dxnn models/YOLOV5Pose_PPU.dxnn --portrait crop --show
+  python gesture_cam.py --src dance.mp4 --keypoints dance_poses.npz --out recordings/replay.mp4   # PC replay
 """
 import argparse
 from collections import Counter, deque

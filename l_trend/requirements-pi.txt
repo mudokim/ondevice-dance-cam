@@ -1,0 +1,3 @@
+# Pi 5 (DEEPX venv-dx-runtime): dx_engine and dx_app come with the DEEPX runtime
+numpy
+opencv-python

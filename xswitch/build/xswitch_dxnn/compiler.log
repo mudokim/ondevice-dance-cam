@@ -1,0 +1,25 @@
+2026-11-30 19:23:54,058 - INFO - 
+2026-11-30 19:23:54,058 - INFO - ================================================================================
+2026-11-30 19:23:54,058 - INFO -   COMPILATION CONFIGURATION
+2026-11-30 19:23:54,058 - INFO - ================================================================================
+2026-11-30 19:23:54,058 - INFO -   Compiler Version : 2.4.1
+2026-11-30 19:23:54,058 - INFO -   ONNX Model       : xswitch/build/xswitch.onnx
+2026-11-30 19:23:54,058 - INFO -   Output Directory : xswitch/build/xswitch_dxnn
+2026-11-30 19:23:54,059 - INFO -   Optimization Level : 1
+2026-11-30 19:23:54,059 - INFO - ================================================================================
+2026-11-30 19:23:54,059 - INFO - For faster compilation, consider using opt_level=0 (may increase NPU latency).
+2026-11-30 19:23:54,059 - INFO - 
+2026-11-30 19:23:54,430 - INFO - Final result: 1 NPU groups, 0 CPU groups
+2026-11-30 19:23:54,541 - INFO - [Quantization] wbit=8, abit=8, mode=ptq
+2026-11-30 19:23:54,671 - INFO - 
+2026-11-30 19:23:54,671 - INFO - ================================================================================
+2026-11-30 19:23:54,671 - INFO -   INPUT PREPROCESSING GUIDANCE
+2026-11-30 19:23:54,671 - INFO - ================================================================================
+2026-11-30 19:23:54,671 - INFO -   [input] Format: IM2COL | Fused ops: (none)
+2026-11-30 19:23:54,671 - INFO -            ONNX input : float32 NCHW [1, 3, 16, 17]
+2026-11-30 19:23:54,672 - INFO -            NPU  input : uint8 NHWC [1, 16, 17, 3]
+2026-11-30 19:23:54,672 - INFO - 
+2026-11-30 19:23:54,672 - INFO -   For NPU inference, provide uint8 HWC input directly.
+2026-11-30 19:23:54,672 - INFO -   You should SKIP these preprocessing in NPU inference. (already handled by NPU):
+2026-11-30 19:23:54,672 - INFO - ================================================================================
+2026-11-30 19:23:54,672 - INFO - 

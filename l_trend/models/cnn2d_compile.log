@@ -1,0 +1,25 @@
+2026-11-23 17:00:05,645 - INFO - 
+2026-11-23 17:00:05,645 - INFO - ================================================================================
+2026-11-23 17:00:05,645 - INFO -   COMPILATION CONFIGURATION
+2026-11-23 17:00:05,645 - INFO - ================================================================================
+2026-11-23 17:00:05,645 - INFO -   Compiler Version : 2.4.1
+2026-11-23 17:00:05,645 - INFO -   ONNX Model       : build_trend_w0.33/cnn2d.onnx
+2026-11-23 17:00:05,645 - INFO -   Output Directory : build_trend_w0.33/cnn2d_dxnn
+2026-11-23 17:00:05,645 - INFO -   Optimization Level : 1
+2026-11-23 17:00:05,646 - INFO - ================================================================================
+2026-11-23 17:00:05,646 - INFO - For faster compilation, consider using opt_level=0 (may increase NPU latency).
+2026-11-23 17:00:05,646 - INFO - 
+2026-11-23 17:00:05,890 - INFO - Final result: 1 NPU groups, 0 CPU groups
+2026-11-23 17:00:05,960 - INFO - [Quantization] wbit=8, abit=8, mode=ptq
+2026-11-23 17:00:06,220 - INFO - 
+2026-11-23 17:00:06,220 - INFO - ================================================================================
+2026-11-23 17:00:06,220 - INFO -   INPUT PREPROCESSING GUIDANCE
+2026-11-23 17:00:06,220 - INFO - ================================================================================
+2026-11-23 17:00:06,220 - INFO -   [input] Format: IM2COL | Fused ops: (none)
+2026-11-23 17:00:06,220 - INFO -            ONNX input : float32 NCHW [1, 3, 16, 17]
+2026-11-23 17:00:06,221 - INFO -            NPU  input : uint8 NHWC [1, 16, 17, 3]
+2026-11-23 17:00:06,221 - INFO - 
+2026-11-23 17:00:06,221 - INFO -   For NPU inference, provide uint8 HWC input directly.
+2026-11-23 17:00:06,221 - INFO -   You should SKIP these preprocessing in NPU inference. (already handled by NPU):
+2026-11-23 17:00:06,221 - INFO - ================================================================================
+2026-11-23 17:00:06,221 - INFO - 

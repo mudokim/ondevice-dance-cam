@@ -1,5 +1,6 @@
 __pycache__/
 *.pyc
+
 # videos, sound and generated data
 *.mp4
 *.mov
@@ -14,5 +15,7 @@ weights/
 l_trend/build/
 l_trend/data/kpts*/
 xswitch/data/
-# pose models are provided by DEEPX and copied on the board
-*[Pp]ose*.dxnn
+
+# DEEPX model-zoo files: licensed by DEEPX, downloaded on the board (see README)
+YOLOV5Pose_PPU.dxnn
+yolov8-n-pose_640x640.dxnn

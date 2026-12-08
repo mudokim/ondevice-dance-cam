@@ -27,7 +27,7 @@ Raspberry Pi 5 + DEEPX M1 NPU에서 실시간으로 동작하고, 두 팔을 X�
 |---|---|---|
 | 화면을 정하는 것 | 학습한 분류기가 고른 동작 | 서 있는 자세에서 관절이 벗어난 정도 |
 | 대상 | "L을 가져가" 춤 | 아무 동작 |
-| 포즈 모델 | YOLOv8n-Pose 640 | YOLOv5-Pose PPU 640 |
+| 포즈 모델 | YOLOv5-Pose PPU 640 | YOLOv5-Pose PPU 640 |
 | 직접 학습한 모델 | `cnn2d`(동작), `xswitch`(X자) | `xswitch`(X자) |
 | 실행 | `run_cam.sh`(1대), `run_2cam_trend.sh`(2대) | `run_2cam.sh`(2대) |
 
@@ -94,7 +94,8 @@ sudo apt install -y ffmpeg alsa-utils
 ```bash
 cd ~/dx-all-suite/dx-runtime/dx_app
 python3 scripts/download_models.py --models YOLOV5Pose_PPU  --output ~/ondevice-dance-cam/vector_cam/models
-python3 scripts/download_models.py --models yolov8-n-pose-1 --output ~/ondevice-dance-cam/l_trend/models
+python3 scripts/download_models.py --models YOLOV5Pose_PPU  --output ~/ondevice-dance-cam/l_trend/models
+python3 scripts/download_models.py --models yolov8-n-pose-1 --output ~/ondevice-dance-cam/l_trend/models   # 비교용 (POSE=로 선택)
 ```
 
 dx_app 경로가 다르면 `GESTURECAM_DX_APP_PY`(vector_cam)에 `dx_app/src/python_example` 경로를 지정합니다.
@@ -187,7 +188,7 @@ Sync / Async 구조와 각 단계의 시간은 [docs/pipeline.md](docs/pipeline.
 | `l_trend` 카메라 2대 + 소리, 세로, 4회 | 27.2 ~ 27.7 | 156 ~ 160 ms | 약 7~8% |
 | `vector_cam` 카메라 2대 + 소리, 세로, 90초 | 27.9 | 49 ms | 약 7% |
 
-- 포즈 `ie.run()` 한 번은 약 21 ms지만 NPU 계산은 5.2 ms입니다. 나머지는 PCIe 전송과 출력 변환입니다. PPU 모델은 이 부분이 거의 없어 전처리부터 후처리까지 12.5 ms입니다.
+- v8n 포즈 `ie.run()` 한 번은 19.7 ms지만 NPU 계산은 5.2 ms입니다. 나머지는 PCIe 전송과 출력 변환입니다. PPU 모델은 이 부분이 거의 없어 전처리부터 후처리까지 12.5 ms입니다.
 - 카메라 2대의 `l_trend`는 두 카메라의 영상 해제, 무거운 포즈 모델, 녹화가 CPU를 나눠 써서 지연이 큽니다.
 
 구간별 측정과 선택한 이유는 [docs/bottleneck.md](docs/bottleneck.md), 개발 중 겪은 문제와 해결은 [docs/debugging.md](docs/debugging.md)에 있습니다.

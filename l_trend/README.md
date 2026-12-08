@@ -5,12 +5,17 @@
 ## 실행 (Pi 5 + M1)
 
 ```bash
-# models/ 에 yolov8-n-pose_640x640.dxnn (DEEPX 제공) 을 먼저 복사한다
+# models/ 에 YOLOV5Pose_PPU.dxnn (DEEPX 제공) 을 먼저 복사한다
 bash run_cam.sh                      # 카메라 1대, 세로
 bash run_cam.sh --portrait off       # 가로
 bash run_2cam_trend.sh               # 카메라 2대 + 소리 + X자 전환
 bash run_2cam_trend.sh --duration 30
+POSE=models/yolov8-n-pose_640x640.dxnn bash run_cam.sh   # 예전 포즈 모델(YOLOv8n-Pose 640)
 ```
+
+포즈 모델 기본값은 YOLOv5-Pose PPU 640이다 (추론 약 12.5 ms, v8n 640의 절반).
+분류기 `cnn2d`는 v8n 640 좌표로 학습했다. PPU 좌표로 다시 학습해도 처음 보는 댄서 영상의 정답률은
+같았다 (학습 5회 평균: 그대로 65.2%, PPU 재학습 65.2%). 한계는 포즈 모델이 아니라 댄서 한 명뿐인 학습 데이터라서 분류기는 그대로 쓴다.
 
 | 키 | 동작 |
 |---|---|

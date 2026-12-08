@@ -510,7 +510,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--src", required=True, help="camera index or video file")
     ap.add_argument("--cam-fps", type=float, default=30)
-    ap.add_argument("--pose", required=True, help="yolov8n-pose .dxnn")
+    ap.add_argument("--pose", required=True, help="pose .dxnn: YOLOv5-Pose PPU 640 (default in run_*.sh) or YOLOv8n-Pose 640")
     ap.add_argument("--clf", default=None, help="classifier .dxnn (or .onnx); not needed with --motion")
     ap.add_argument("--labels", default=None)
     ap.add_argument("--motion", action="store_true", help="camera moves from joint motion only (no classifier)")

@@ -4,6 +4,7 @@
 #   bash run_2cam_trend.sh                  # Q / Esc: stop and save, C: switch by hand
 #   bash run_2cam_trend.sh --duration 30
 #   CAM1=0 CAM2=2 bash run_2cam_trend.sh
+#   POSE=models/yolov8-n-pose_640x640.dxnn bash run_2cam_trend.sh   # back to YOLOv8n-Pose 640
 # Capture 1280x960 + mp4v recording keep ~30 fps with two cameras (1600x1200 + x264 dropped to ~21-25 fps).
 # Sound: the microphone of camera 1, added to the saved video. --audio off to record without it.
 #   bash run_2cam_trend.sh --record off                          # live only: lowest delay
@@ -16,6 +17,6 @@ export XAUTHORITY="${XAUTHORITY:-$HOME/.Xauthority}"
 mkdir -p runs_pi
 exec python3 pi_live.py --src "${CAM1:-0}" --src2 "${CAM2:-2}" --portrait crop --x-detector model \
   --cam-fps 30 --mode async --show --cam-size 1280x960 --record mp4v --audio auto \
-  --pose models/yolov8-n-pose_640x640.dxnn --clf models/cnn2d.dxnn \
+  --pose "${POSE:-models/YOLOV5Pose_PPU.dxnn}" --clf models/cnn2d.dxnn \
   --labels models/cnn2d_labels.json --effects presets/trend_effects.json \
   --out "runs_pi/2cam_$(date +%Y%m%d_%H%M%S).mp4" "$@"
